@@ -1,56 +1,57 @@
 <html>
 <style>
     table {
-        background-color: #fbf1c7 !important; 
+        background-color: #fbf1c7; 
     } 
 
     th {
-        border: 1px solid !important;
-        border-color: #3c3836 !important;
-        color: #3c3836 !important;
+        border: 1px solid;
+        border-color: #3c3836;
+        color: #3c3836;
         text-align: center;
     }
 
     td {
-        border: 1px solid !important;
-        border-color: #3c3836 !important;
-        color: #3c3836 !important;
+        border: 1px solid;
+        border-color: #3c3836;
+        color: #3c3836;
     }
 
     tr {
-        border: 1px solid !important;
-        border-color: #3c3836 !important;
-        color: #3c3836 !important;
+        border: 1px solid;
+        border-color: #3c3836;
+        color: #3c3836;
     }
 
     .phase_row {
-        background-color: #8ec07c !important; 
+        background-color: #8ec07c; 
     }
 
     .phase_col {
-        background-color: #8ec07c !important; 
+        background-color: #8ec07c; 
     }
 
     .action_row {
-        background-color: #83a598 !important; 
+        background-color: #83a598; 
     }
 
     .action_col {
-        background-color: #83a598 !important; 
+        background-color: #83a598; 
     }
 
     .impos_comb {
-        background-color: #7c6f64 !important;
-        text-align: center !important;
+        background-color: #282828;
+        text-align: center;
+        color: #ebdbb2;
     }
 
     .no_conflict {
-        background-color: #98971a !important;
-        text-align: center !important;
+        background-color: #98971a;
+        text-align: center;
     }
 
     ul {
-        padding-left: 1.2em !important;
+        padding-left: 1.2em;
     }
     
     a {
@@ -58,29 +59,42 @@
     }
 
     a:hover {
-        color: #076678 !important;
+        color: #076678;
     }
 
     a:visited {
-        color: #076678 !important;
+        color: #076678;
     }
     
 </style>
 <table>
     <caption> Felis Concurrency Control </caption>
+    <!--
+
+
+
+    -->
     <tr class="phase_row">
         <th> Phase </th>
         <th>  </th>
         <th colspan="5"> Insert </th>
         <th colspan="1"> InsertComplete </th>
-        <th colspan="4"> Append </th>
+        <th colspan="8"> Append </th>
         <th colspan="1"> AppendComplete </th>
         <th colspan="4"> Execute </th>
         <th colspan="1"> ExecuteComplete </th>
     </tr>
+    <!--
+
+
+
+    -->
     <tr class="action_row">
         <td class="phase_col"></td>
         <td> Actions </td>
+        <!--
+
+        -->
         <td>
             Batch initialization creates new VHandle<br>
             <ul>
@@ -88,6 +102,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
             IPPT initialization creates new VHandle<br>
             <ul>
@@ -95,13 +112,19 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
-            IPPT Append to extraVHandle<br>
+            IPPT Append to extraVHandle
             <ul>
                 <li>Adds entry to the hash table</li>
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
             IPPT Read Row
             <ul>
@@ -109,13 +132,19 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
-            Batch initialization creates new VHandle<br>
+            IPPT Write Row 
             <ul>
-                <li>Adds entry to the hash table</li>
+                <li> Write is based on given SID of ??? </li>
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
             Major GC - Run GC<br>
             <ul>
@@ -123,6 +152,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
             Batch Append to VHandle <br>
             <ul>
@@ -130,6 +162,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td> 
             Grow VHandle<br>
             <ul>
@@ -138,6 +173,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
             GC VHandle
             <ul>
@@ -145,6 +183,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
             GC extraVHandle
             <ul>
@@ -152,9 +193,55 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
+        <td>
+            IPPT initialization creates new VHandle<br>
+            <ul>
+                <li>Adds entry to the hash table</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+        <!--
+
+        -->
+        <td>
+            IPPT Append to extraVHandle
+            <ul>
+                <li>Adds entry to the hash table</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+        <!--
+
+        -->
+        <td>
+            IPPT Read Row
+            <ul>
+                <li> Read is based on given SID of ??? </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+        <!--
+
+        -->
+        <td>
+            IPPT Write Row 
+            <ul>
+                <li> Write is based on given SID of ??? </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+        <!--
+
+        -->
         <td> 
             N.A.
         </td>
+        <!--
+
+        -->
         <td> 
             EPPT Initialization creates new VHandle
             <ul>
@@ -162,6 +249,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td> 
             EPPT Initialization creates new version
             <ul>
@@ -169,6 +259,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td> 
             BT reads row with version
             <ul>
@@ -176,6 +269,9 @@
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td> 
             BT writes row with version
             <ul>
@@ -184,52 +280,158 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
-        <td class="phase_col", rowspan="2">
+        <td class="phase_col", rowspan="5">
             Insert
         </td>
         <td class="action_col"> 
-            VHandle creation during batch initialization. <br>
+            Batch initialization creates new VHandle<br>
             <ul>
                 <li>Adds entry to the hash table</li>
             </ul>
             [<a href="">code</a>]
         </td>
+        <!--
+
+        -->
         <td>
-            <b>Problem:</b> contented accesses/writes to the same hash table. <br>
+            <b>Conflict:</b> contented accesses/writes to the same hash table. <br>
             <b>Solution:</b> performs the addition with CAS().
         </td>
-        <td class="impos_comb"> 
-            Impossible:<br>
-            Different Phases
-        </td>
-        <td class="impos_comb"> 
-            Impossible:<br>
-            Different Phases
-        </td>
-        <td class="impos_comb"> 
-            Impossible:<br>
-            Different Phases
-        </td>
-        <td class="impos_comb"> 
-            Impossible:<br>
-            Different Phases
-        </td>
-        <td class="impos_comb"> 
-            Impossible:<br>
-            Different Phases
-        </td>
-        <td class="impos_comb"> 
-            Impossible:<br>
-            Different Phases
-        </td>
     </tr>
-    </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
+    <tr>
         <td class="action_col"> 
-            d1 
+            IPPT initialization creates new VHandle<br>
+            <ul>
+                <li>Adds entry to the hash table</li>
+            </ul>
+            [<a href="">code</a>]
         </td>
         <td class="no_conflict">
             No Conflict 
+        </td>
+        <td>
+            <b>Conflict:</b> contended read write to the same hash table <br>
+            <b>Solution:</b> performs the addition with CAS()
+        </td>
+        <td class="impos_comb">
+            Impossible:<br>
+            <ul>
+                <li> IPPT1 is creating the VHandle </li>
+                <li> IPPT2 will not see the VHandle until IPPT1 finishes </li>
+                <li> IPPT can append only when VHandel exists </li>
+            </ul>
+        </td>
+        <td class="impos_comb">
+            Impossible:<br>
+            <ul>
+                <li> IPPT can read only when VHandel exists </li>
+            </ul>
+        </td>
+        <td class="impos_comb">
+            Impossible:<br>
+            <ul>
+                <li> IPPT can write only when VHandel exists </li>
+            </ul>
+        </td>
+    </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
+    <tr>
+        <td class="action_col"> 
+            IPPT Append to extraVHandle
+            <ul>
+                <li>Adds entry to the hash table</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+        <td class="no_conflict">
+            No Conflict 
+        </td>
+        <td class="impos_comb">
+            Impossible
+        </td>
+        <td>
+            <b>Conflict:</b> Appending to extraVHandle LL at the same time <br>
+            <b>Solution:</b> Use lock or atomic to append the version
+        </td>
+        <td>
+            <b>Conflict:</b> Appending to LL when traversing to read <br>
+            <b>Solution:</b> ??? Use RCU to append
+        </td>
+        <td>
+            <b>Conflict:</b> Appending to LL when writing <br>
+            <b>Solution:</b> ??? Use RCU to append
+        </td>
+    </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
+    <tr>
+        <td class="action_col"> 
+            IPPT Read Row
+            <ul>
+                <li> Read is based on given SID of ??? </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+        <td class="no_conflict">
+            No Conflict 
+        </td>
+        <td class="impos_comb">
+            Impossible
+        </td>
+        <td></td>
+        <td class="no_conflict">
+            No Conflict: <br>
+            Multiple reads to the same VHandle
+        </td>
+        <td class="no_conflict">
+            No Conflict: <br>
+            Multiversioning avoids the need for a lock
+        </td>
+    </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
+    <tr>
+        <td class="action_col"> 
+            IPPT Write Row 
+            <ul>
+                <li> Write is based on given SID of ??? </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+        <td class="no_conflict">
+            No Conflict 
+        </td>
+        <td class="impos_comb">
+            Impossible
+        </td>
+        <td></td>
+        <td class="no_conflict">
+            No Conflict 
+        </td>
+        <td class="no_conflict">
+            No Conflict: <br>
+            Multiversioning ensures they are writing to different locations
         </td>
     </tr>
 </table>
