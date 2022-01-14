@@ -1,4 +1,4 @@
 # Questions 
 ## Does a barrier exist between the end of execution and major GC? [Link](https://github.com/ShujianQian/felis/wiki/2.-Batched-Transactions#major-gc)
 ## How does the counter for the barrier work? [Link](https://github.com/ShujianQian/felis/wiki/2.-Batched-Transactions#barrier-implementation-between-phases)
-## Why can a vhandle be appended to a per core garbage queue during the execute phase? [Link](https://github.com/ShujianQian/felis/wiki/2.-Batched-Transactions/_edit#implementationwalkthrough) 
+## Why can a vhandle be appended to a per core garbage queue during the execute phase? [Link](https://github.com/ShujianQian/felis/wiki/2.-Batched-Transactions/#implementationwalkthrough) 
