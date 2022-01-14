@@ -436,5 +436,93 @@
             Multiversioning ensures they are writing to different locations
         </td>
     </tr>
+    <tr>
+        <td class="phase_col">
+            InsertComplete
+        </td>
+        <td class="action_col">
+            Major GC - Run GC<br>
+            <ul>
+                <li>GC clears VHandle versions except for the last version</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="phase_col", rowspan="8">
+            Append
+        </td>
+        <td class="action_col">
+            Batch Append to VHandle <br>
+            <ul>
+                <li> Writes to the version array</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="action_col">
+            Grow VHandle<br>
+            <ul>
+                <li> Increases the size of the handle </li>
+                <li> Also performs GC </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="action_col">
+            GC VHandle
+            <ul>
+                <li>Add VHandle to per-core GC</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="action_col">
+            GC extraVHandle
+            <ul>
+                <li> Collects all extraVHandle nodes except for the last one </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="action_col">
+            IPPT initialization creates new VHandle<br>
+            <ul>
+                <li>Adds entry to the hash table</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="action_col">
+            IPPT Append to extraVHandle
+            <ul>
+                <li>Adds entry to the hash table</li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="action_col">
+            IPPT Read Row
+            <ul>
+                <li> Read is based on given SID of ??? </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
+    <tr>
+        <td class="action_col">
+            IPPT Write Row 
+            <ul>
+                <li> Write is based on given SID of ??? </li>
+            </ul>
+            [<a href="">code</a>]
+        </td>
+    </tr>
 </table>
 </html>
