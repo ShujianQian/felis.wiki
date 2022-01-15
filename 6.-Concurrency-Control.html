@@ -39,6 +39,7 @@
 
     .action_row {
         background-color: #83a598; 
+        vertical-align: bottom;
     }
 
     .action_col {
@@ -101,7 +102,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="1">
             Batch initialization creates new VHandle<br>
             <ul>
                 <li>Adds entry to the hash table</li>
@@ -111,7 +112,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             IPPT initialization creates new VHandle<br>
             <ul>
                 <li>Adds entry to the hash table</li>
@@ -121,7 +122,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="3">
             IPPT Append to extraVHandle
             <ul>
                 <li>Adds entry to the hash table</li>
@@ -131,7 +132,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="4">
             IPPT Read Row
             <ul>
                 <li> Read is based on given SID of ??? </li>
@@ -141,7 +142,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="4">
             IPPT Write Row 
             <ul>
                 <li> Write is based on given SID of ??? </li>
@@ -151,7 +152,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             Major GC - Run GC<br>
             <ul>
                 <li>GC clears VHandle versions except for the last version</li>
@@ -161,7 +162,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             Batch Append to VHandle <br>
             <ul>
                 <li> Writes to the version array</li>
@@ -171,18 +172,18 @@
         <!--
 
         -->
-        <td> 
+        <td rowspan="2"> 
             Grow VHandle<br>
             <ul>
                 <li> Increases the size of the handle </li>
                 <li> Also performs GC </li>
             </ul>
             [<a href="">code</a>]
-        </td>
+        </td rowspan="2">
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             GC VHandle
             <ul>
                 <li>Add VHandle to per-core GC</li>
@@ -192,7 +193,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             GC extraVHandle
             <ul>
                 <li> Collects all extraVHandle nodes except for the last one </li>
@@ -202,7 +203,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             IPPT initialization creates new VHandle<br>
             <ul>
                 <li>Adds entry to the hash table</li>
@@ -212,7 +213,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             IPPT Append to extraVHandle
             <ul>
                 <li>Adds entry to the hash table</li>
@@ -222,7 +223,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             IPPT Read Row
             <ul>
                 <li> Read is based on given SID of ??? </li>
@@ -232,7 +233,7 @@
         <!--
 
         -->
-        <td>
+        <td rowspan="2">
             IPPT Write Row 
             <ul>
                 <li> Write is based on given SID of ??? </li>
@@ -242,13 +243,13 @@
         <!--
 
         -->
-        <td> 
+        <td rowspan="2"> 
             N.A.
         </td>
         <!--
 
         -->
-        <td> 
+        <td rowspan="2"> 
             EPPT Initialization creates new VHandle
             <ul>
                 <li> Appends entry to the hash table </li>
@@ -258,7 +259,7 @@
         <!--
 
         -->
-        <td> 
+        <td rowspan="2"> 
             EPPT Initialization creates new version
             <ul>
                 <li> Appends new extraVHandle node to ExtraVHandle linked list </li>
@@ -268,7 +269,7 @@
         <!--
 
         -->
-        <td> 
+        <td rowspan="2"> 
             BT reads row with version
             <ul>
                 <li> Read with the version that is the SID. </li>
@@ -278,7 +279,7 @@
         <!--
 
         -->
-        <td> 
+        <td rowspan="2"> 
             BT writes row with version
             <ul>
                 <li> Write to the empty version with the version that is the SID. </li>
@@ -330,26 +331,6 @@
             <b>Conflict:</b> contended read write to the same hash table <br>
             <b>Solution:</b> performs the addition with CAS()
         </td>
-        <td class="impos_comb">
-            Impossible:<br>
-            <ul>
-                <li> IPPT1 is creating the VHandle </li>
-                <li> IPPT2 will not see the VHandle until IPPT1 finishes </li>
-                <li> IPPT can append only when VHandel exists </li>
-            </ul>
-        </td>
-        <td class="impos_comb">
-            Impossible:<br>
-            <ul>
-                <li> IPPT can read only when VHandel exists </li>
-            </ul>
-        </td>
-        <td class="impos_comb">
-            Impossible:<br>
-            <ul>
-                <li> IPPT can write only when VHandel exists </li>
-            </ul>
-        </td>
     </tr>
     <!--
 
@@ -368,19 +349,16 @@
             No Conflict 
         </td>
         <td class="impos_comb">
-            Impossible
+            Impossible:<br>
+            <ul>
+                <li> IPPT1 is creating the VHandle </li>
+                <li> IPPT2 will not see the VHandle until IPPT1 finishes </li>
+                <li> IPPT can append only when VHandel exists </li>
+            </ul>
         </td>
         <td>
             <b>Conflict:</b> Appending to extraVHandle LL at the same time <br>
             <b>Solution:</b> Use lock or atomic to append the version
-        </td>
-        <td>
-            <b>Conflict:</b> Appending to LL when traversing to read <br>
-            <b>Solution:</b> ??? Use RCU to append
-        </td>
-        <td>
-            <b>Conflict:</b> Appending to LL when writing <br>
-            <b>Solution:</b> ??? Use RCU to append
         </td>
     </tr>
     <!--
@@ -400,16 +378,19 @@
             No Conflict 
         </td>
         <td class="impos_comb">
-            Impossible
+            Impossible:<br>
+            <ul>
+                <li> IPPT can read only when VHandel exists </li>
+            </ul>
         </td>
-        <td></td>
+        <td>
+            <b>Conflict:</b> Appending to LL when traversing to read <br>
+            <b>Solution:</b> ??? Use RCU to append
+        </td>
         <td class="no_conflict">
             No Conflict: <br>
             Multiple reads to the same VHandle
         </td>
-        <td class="no_conflict">
-            No Conflict: <br>
-            Multiversioning avoids the need for a lock
         </td>
     </tr>
     <!--
@@ -429,17 +410,29 @@
             No Conflict 
         </td>
         <td class="impos_comb">
-            Impossible
+            Impossible:<br>
+            <ul>
+                <li> IPPT can write only when VHandel exists </li>
+            </ul>
         </td>
-        <td></td>
+        <td>
+            <b>Conflict:</b> Appending to LL when writing <br>
+            <b>Solution:</b> ??? Use RCU to append
+        </td>
         <td class="no_conflict">
-            No Conflict 
+            No Conflict: <br>
+            Multiversioning avoids the need for a lock
         </td>
         <td class="no_conflict">
             No Conflict: <br>
             Multiversioning ensures they are writing to different locations
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="phase_col">
             InsertComplete
@@ -452,6 +445,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="phase_col", rowspan="8">
             Append
@@ -464,6 +462,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="action_col">
             Grow VHandle<br>
@@ -474,6 +477,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="action_col">
             GC VHandle
@@ -483,6 +491,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="action_col">
             GC extraVHandle
@@ -492,6 +505,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="action_col">
             IPPT initialization creates new VHandle<br>
@@ -501,6 +519,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="action_col">
             IPPT Append to extraVHandle
@@ -510,6 +533,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="action_col">
             IPPT Read Row
@@ -519,6 +547,11 @@
             [<a href="">code</a>]
         </td>
     </tr>
+    <!--
+
+--------------------------------------------------------------------------------
+
+    -->
     <tr>
         <td class="action_col">
             IPPT Write Row 
