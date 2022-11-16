@@ -32,7 +32,7 @@ void RMWTxn::WriteRow(TxnRow vhandle)
   vhandle.Write(dbv);
 }
 ```
-- `RMWTxn::WriteRow(TxnRow vhandle)` if it is a remote txn, send the values read from current vhandle to the remote nodes
+- `RMWTxn::ReadRow(TxnRow vhandle)` if it is a remote txn, send the values read from current vhandle to the remote nodes
 
 ```
 void RMWTxn::ReadRow(TxnRow vhandle)
