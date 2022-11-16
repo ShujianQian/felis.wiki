@@ -1,3 +1,7 @@
+- The original YCSB is a key-value store benchmark [4] that does not
+specify transactions. In our evaluation, we group 10 unique
+key accesses (either read or write) in a single transaction.
+We use a total of 10M keys, and each row is 1000 bytes.
 - Main functions goes to yscb_workload.cc
 - some ycsb conf
 ```
